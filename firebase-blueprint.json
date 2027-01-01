@@ -1,0 +1,106 @@
+{
+  "entities": {
+    "Track": {
+      "title": "Track",
+      "description": "Metadata for an audio file stored in Firebase Storage under music/ and displayed in the Sana Amp playlist.",
+      "type": "object",
+      "properties": {
+        "filename": {
+          "type": "string",
+          "description": "Sanitized original audio filename stored in Firebase Storage.",
+          "maxLength": 200
+        },
+        "storagePath": {
+          "type": "string",
+          "description": "Relative Firebase Storage object path (e.g. music/song.mp3).",
+          "maxLength": 220
+        },
+        "url": {
+          "type": "string",
+          "description": "Public Firebase Storage download URL for audio streaming.",
+          "format": "uri",
+          "maxLength": 2048
+        },
+        "artist": {
+          "type": "string",
+          "description": "Embedded artist tag or empty string if unavailable.",
+          "maxLength": 160
+        },
+        "songTitle": {
+          "type": "string",
+          "description": "Embedded song title tag or cleaned filename fallback.",
+          "maxLength": 200
+        },
+        "title": {
+          "type": "string",
+          "description": "Formatted display title (Artist - Song Title or Song Title).",
+          "maxLength": 360
+        },
+        "format": {
+          "type": "string",
+          "description": "Uppercase audio file extension (e.g. MP3, WAV, FLAC).",
+          "maxLength": 10
+        },
+        "durationSec": {
+          "type": "number",
+          "description": "Track duration in seconds (0 if unknown)."
+        },
+        "bitrateKbps": {
+          "type": "number",
+          "description": "Audio bitrate in kbps (0 if unknown)."
+        },
+        "sampleRateKhz": {
+          "type": "number",
+          "description": "Audio sample rate in kHz (0 if unknown)."
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "description": "Audio file size in bytes (max 50 MB)."
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner who uploaded the track."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the track document was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the track document was last updated."
+        }
+      },
+      "required": [
+        "filename",
+        "storagePath",
+        "url",
+        "artist",
+        "songTitle",
+        "title",
+        "format",
+        "durationSec",
+        "bitrateKbps",
+        "sampleRateKhz",
+        "sizeBytes",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "google.com"
+    ]
+  },
+  "firestore": {
+    "/tracks/{trackId}": {
+      "schema": {
+        "$ref": "#/entities/Track"
+      },
+      "description": "Publicly readable playlist tracks uploaded by the verified scrapbook owner."
+    }
+  }
+}

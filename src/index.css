@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-floral: "Great Vibes", "Cormorant Garamond", Georgia, cursive;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #fdfcfe;
+    color: #262028;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-floral {
+    font-family: var(--font-floral);
+  }
+
+  .font-editorial {
+    font-family: var(--font-editorial);
+  }
+}
+
+/* Winamp Classic Hardware Styling */
+.winamp-chassis {
+  background: linear-gradient(180deg, #3c404b 0%, #2a2d36 32%, #22252d 100%);
+  border-top: 1px solid #686e7e;
+  border-left: 1px solid #595f6e;
+  border-right: 1px solid #121419;
+  border-bottom: 1px solid #0e1014;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 28px -8px rgba(15, 17, 23, 0.42),
+    0 2px 6px rgba(15, 17, 23, 0.25);
+}
+
+.winamp-titlebar {
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.16) 0px,
+      rgba(255, 255, 255, 0.16) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(90deg, #1b2230 0%, #2f3b52 50%, #1b2230 100%);
+  border-bottom: 1px solid #101319;
+}
+
+.winamp-lcd {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.14) 50%, rgba(0, 0, 0, 0.28) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(20, 40, 20, 0.18) 0px,
+      rgba(20, 40, 20, 0.18) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    #070a08;
+  border-top: 1px solid #050607;
+  border-left: 1px solid #050607;
+  border-right: 1px solid #535968;
+  border-bottom: 1px solid #535968;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+.winamp-btn {
+  background: linear-gradient(180deg, #545966 0%, #3a3e48 52%, #2c2f38 100%);
+  border-top: 1px solid #787e8e;
+  border-left: 1px solid #6c7282;
+  border-right: 1px solid #16181e;
+  border-bottom: 1px solid #121419;
+  color: #e6ebf5;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: filter 100ms ease, transform 80ms ease, border-color 100ms ease;
+}
+
+.winamp-btn:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+.winamp-btn:active:not(:disabled),
+.winamp-btn-active {
+  background: linear-gradient(180deg, #252830 0%, #323641 100%);
+  border-top: 1px solid #121419;
+  border-left: 1px solid #121419;
+  border-right: 1px solid #666c7c;
+  border-bottom: 1px solid #666c7c;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+  color: #6df27b;
+}
+
+.winamp-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.winamp-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 2px;
+  background: #0d1015;
+  border-top: 1px solid #050608;
+  border-left: 1px solid #050608;
+  border-right: 1px solid #525866;
+  border-bottom: 1px solid #525866;
+  cursor: pointer;
+}
+
+.winamp-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #a7adb9 0%, #6c7280 55%, #4a4f5b 100%);
+  border-top: 1px solid #dfe4ee;
+  border-left: 1px solid #cfd5e2;
+  border-right: 1px solid #1f2229;
+  border-bottom: 1px solid #16181e;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+.winamp-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #a7adb9 0%, #6c7280 55%, #4a4f5b 100%);
+  border-top: 1px solid #dfe4ee;
+  border-left: 1px solid #cfd5e2;
+  border-right: 1px solid #1f2229;
+  border-bottom: 1px solid #16181e;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+.winamp-volume {
+  height: 6px;
+  background: linear-gradient(90deg, #275e2e 0%, #9b8c2a 65%, #9c2b2b 100%);
+}
+
+.winamp-playlist {
+  background-color: #070a08;
+  border-top: 1px solid #050607;
+  border-left: 1px solid #050607;
+  border-right: 1px solid #525866;
+  border-bottom: 1px solid #525866;
+}
+
+.winamp-playlist::-webkit-scrollbar {
+  width: 8px;
+}
+
+.winamp-playlist::-webkit-scrollbar-track {
+  background: #101318;
+}
+
+.winamp-playlist::-webkit-scrollbar-thumb {
+  background: #464c58;
+  border: 1px solid #1b1e26;
+}
+
+@keyframes winamp-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  15% {
+    transform: translateX(0%);
+  }
+  85% {
+    transform: translateX(var(--marquee-offset, -40%));
+  }
+  100% {
+    transform: translateX(var(--marquee-offset, -40%));
+  }
+}
+
+.winamp-marquee-active {
+  display: inline-block;
+  white-space: nowrap;
+  animation: winamp-marquee 12s linear infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .winamp-marquee-active {
+    animation: none;
+  }
+}

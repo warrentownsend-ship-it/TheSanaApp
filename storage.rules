@@ -1,0 +1,26 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() == 'warrentownsend@gmail.com';
+    }
+
+    // Public read so anyone with The Sana App link can stream songs without signing in.
+    // Only the verified owner can upload (max 50 MB, audio/*) or delete files in music/.
+    match /music/{filename} {
+      allow read: if true;
+      allow create, update: if isOwner()
+        && request.resource.size <= 50 * 1024 * 1024
+        && request.resource.contentType.matches('audio/.*');
+      allow delete: if isOwner();
+    }
+
+    // Default deny everything else
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

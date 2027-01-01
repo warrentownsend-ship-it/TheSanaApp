@@ -1,0 +1,6 @@
+{
+  "name": "CloudDeck",
+  "description": "A cloud-hosted browser workspace with instant shareable links, QR handoff, and live server reachability checks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
